@@ -1,14 +1,33 @@
-# IITK Round One
+# IITK Hackathon
 
-Submissions for the two problem statements of round one. Each lives in its own
-directory with its own README, code and deliverables.
+Our work for the IITK hackathon: the two online-round submissions that got us
+selected, and our solution from the first round of the hackathon itself. Each
+directory has its own README.
 
-| | problem | status |
-| --- | --- | --- |
-| [`PS-1/`](PS-1/) | **Backdoor detection from hardware performance counters** | complete |
-| [`PS-2/`](PS-2/) | **Black-box adversarial attack on a CNN** | complete |
+| stage | directory | problem | status |
+| --- | --- | --- | --- |
+| Hackathon, round one | [`Round-one/`](Round-one/) | **Identifying hidden models from API timing** | main + bonus solved |
+| Online round | [`PS-1/`](PS-1/) | **Backdoor detection from hardware performance counters** | complete |
+| Online round | [`PS-2/`](PS-2/) | **Black-box adversarial attack on a CNN** | complete |
 
-## PS-1 — Backdoor detection from hardware performance counters
+## Hackathon: round one
+
+**Who's Behind the API?** Five APIs each hide one of eight torchvision models,
+and only their response time may be used. We time each API at three batch
+sizes, do the same for every candidate on the same GPU, and pick the closest
+match.
+
+| API | 0 | 1 | 2 | 3 | 4 | Bonus |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Model** | `resnet50` | `mobilenet_v2` | `vgg11` | `densenet121` | `resnet50` | `resnet34` (16-bit) |
+
+The checker accepted both the main and the bonus answer. See
+[`Round-one/README.md`](Round-one/README.md) for the method and
+[`Round-one/iitkgpps1.ipynb`](Round-one/iitkgpps1.ipynb) for the notebook.
+
+## Online round
+
+### PS-1 — Backdoor detection from hardware performance counters
 
 A one-class detector for backdoor-triggered inferences. The training data is
 800 HPC traces (cache-references, cycles, LLC-loads) from clean inferences
@@ -34,7 +53,7 @@ there to compare methods. See [`PS-1/README.md`](PS-1/README.md) for usage and
 
 ![PS-1 clean traces and decision boundary](PS-1/reports/figures/fig_data.png)
 
-## PS-2 — Black-box adversarial attack on a CNN
+### PS-2 — Black-box adversarial attack on a CNN
 
 A decision-based (**hard-label**) attack on the provided CIFAR-10 CNN: the
 model may be queried at arbitrary inputs and only its predicted label read —
